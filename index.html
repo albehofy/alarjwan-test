@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarjwan Restaurant</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('http://static.photos/restaurant/1200x630/42');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .gold-text {
+            color: #D4AF37;
+        }
+        
+        .gold-bg {
+            background-color: #D4AF37;
+        }
+        
+        .dish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link:hover {
+            color: #D4AF37;
+        }
+        
+        .btn-reserve {
+            transition: all 0.3s ease;
+        }
+        
+        .btn-reserve:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(212, 175, 55, 0.3), 0 4px 6px -2px rgba(212, 175, 55, 0.1);
+        }
+        
+        .testimonial-slide {
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+            color: #D4AF37;
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .parallax-scroll {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="bg-amber-50">
+    <!-- Header -->
+    <header class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="http://static.photos/abstract/200x200/123" alt="Alarjwan Logo" class="h-12 w-12 rounded-full">
+                <span class="ml-3 text-2xl font-bold gold-text">Alarjwan</span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-gray-700 hover:text-gold font-medium">Home</a>
+                <a href="#menu" class="nav-link text-gray-700 hover:text-gold font-medium">Menu</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-gold font-medium">About Us</a>
+                <a href="#reservations" class="nav-link text-gray-700 hover:text-gold font-medium">Reservations</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-gold font-medium">Contact</a>
+            </nav>
+            
+            <button class="btn-reserve gold-bg text-white px-6 py-2 rounded-full font-semibold hidden md:block">
+                Reserve a Table
+            </button>
+            
+            <!-- Mobile menu button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-4 shadow-lg">
+            <div class="flex flex-col space-y-3">
+                <a href="#home" class="nav-link text-gray-700 hover:text-gold font-medium">Home</a>
+                <a href="#menu" class="nav-link text-gray-700 hover:text-gold font-medium">Menu</a>
+                <a href="#about" class="nav-link text-gray-700 hover:text-gold font-medium">About Us</a>
+                <a href="#reservations" class="nav-link text-gray-700 hover:text-gold font-medium">Reservations</a>
+                <a href="#contact" class="nav-link text-gray-700 hover:text-gold font-medium">Contact</a>
+                <button class="btn-reserve gold-bg text-white px-6 py-2 rounded-full font-semibold mt-2">
+                    Reserve a Table
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center text-center text-white relative">
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        <div class="relative z-10 container mx-auto px-4">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6" data-aos="fade-up">Welcome to Alarjwan Restaurant</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">Exquisite Middle Eastern Cuisine</p>
+            <button class="btn-reserve gold-bg text-white px-8 py-3 rounded-full font-semibold text-lg hover:bg-amber-700 transition duration-300 transform hover:scale-105" data-aos="fade-up" data-aos-delay="400">
+                Explore Our Menu
+            </button>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-feather="chevron-down" class="text-white w-8 h-8"></i>
+        </div>
+    </section>
+
+    <!-- Featured Dishes Section -->
+    <section id="menu" class="py-20 bg-amber-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 gold-text" data-aos="fade-up">Our Signature Dishes</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Dish 1 -->
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300" data-aos="fade-up">
+                    <img src="http://static.photos/food/640x360/1" alt="Lamb Shawarma" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Lamb Shawarma</h3>
+                        <p class="text-gray-600 mb-4">Tender lamb marinated in traditional spices, slow-cooked to perfection.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold gold-text">$18.99</span>
+                            <button class="text-amber-800 hover:text-gold"><i data-feather="plus-circle"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dish 2 -->
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <img src="http://static.photos/food/640x360/2" alt="Chicken Kabsa" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Chicken Kabsa</h3>
+                        <p class="text-gray-600 mb-4">Fragrant rice with tender chicken, seasoned with our secret blend of spices.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold gold-text">$16.99</span>
+                            <button class="text-amber-800 hover:text-gold"><i data-feather="plus-circle"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dish 3 -->
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <img src="http://static.photos/food/640x360/3" alt="Beef Mandi" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Beef Mandi</h3>
+                        <p class="text-gray-600 mb-4">Slow-cooked beef with aromatic basmati rice, served with fresh yogurt.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold gold-text">$22.99</span>
+                            <button class="text-amber-800 hover:text-gold"><i data-feather="plus-circle"></i></button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dish 4 -->
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-lg transition-all duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <img src="http://static.photos/food/640x360/4" alt="Mixed Grill Platter" class="w-full h-56 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mixed Grill Platter</h3>
+                        <p class="text-gray-600 mb-4">A selection of our finest grilled meats with fresh vegetables.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold gold-text">$26.99</span>
+                            <button class="text-amber-800 hover:text-gold"><i data-feather="plus-circle"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10" data-aos="fade-right">
+                    <img src="http://static.photos/restaurant/1200x630/87" alt="Restaurant Interior" class="rounded-xl shadow-lg">
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 gold-text">Our Story</h2>
+                    <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                        Founded in 2005, Alarjwan Restaurant has been serving authentic Middle Eastern cuisine with passion and dedication. Our journey began with a simple vision: to bring the rich flavors of the Middle East to your table.
+                    </p>
+                    <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                        Using traditional recipes passed down through generations and the freshest ingredients, we create culinary experiences that transport you to the heart of the Arabian Peninsula. Every dish tells a story of heritage, culture, and love for food.
+                    </p>
+                    <div class="flex items-center mt-8">
+                        <div class="mr-6 text-center">
+                            <div class="text-3xl font-bold gold-text">18+</div>
+                            <div class="text-gray-600">Years of Excellence</div>
+                        </div>
+                        <div class="mr-6 text-center">
+                            <div class="text-3xl font-bold gold-text">50+</div>
+                            <div class="text-gray-600">Traditional Recipes</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold gold-text">10K+</div>
+                            <div class="text-gray-600">Happy Customers</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-amber-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16 gold-text" data-aos="fade-up">What Our Customers Say</h2>
+            
+            <div class="max-w-4xl mx-auto">
+                <div id="testimonial-container" class="relative h-64">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-slide absolute inset-0 bg-white p-8 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 mr-1">
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-lg italic mb-6">"The Lamb Shawarma at Alarjwan is absolutely divine! The meat is so tender and flavorful. It's become my weekly craving."</p>
+                        <div class="flex items-center">
+                            <img src="http://static.photos/people/200x200/1" alt="Customer" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <div class="font-bold">Ahmed Hassan</div>
+                                <div class="text-gray-600">Regular Customer</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-slide absolute inset-0 bg-white p-8 rounded-xl shadow-lg opacity-0">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 mr-1">
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-lg italic mb-6">"I've traveled across the Middle East, but Alarjwan serves the most authentic Kabsa I've ever tasted outside of Saudi Arabia. Incredible experience!"</p>
+                        <div class="flex items-center">
+                            <img src="http://static.photos/people/200x200/2" alt="Customer" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <div class="font-bold">Fatima Al-Mubarak</div>
+                                <div class="text-gray-600">Food Blogger</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-slide absolute inset-0 bg-white p-8 rounded-xl shadow-lg opacity-0">
+                        <div class="flex items-center mb-4">
+                            <div class="text-yellow-400 mr-1">
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                                <i data-feather="star"></i>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 text-lg italic mb-6">"The ambiance is warm and inviting, and the staff goes above and beyond. Their Mixed Grill Platter is perfect for sharing with family."</p>
+                        <div class="flex items-center">
+                            <img src="http://static.photos/people/200x200/3" alt="Customer" class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <div class="font-bold">Mohammed Al-Sayed</div>
+                                <div class="text-gray-600">Business Executive</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center mt-10 space-x-2">
+                    <button id="prev-testimonial" class="w-3 h-3 rounded-full bg-gray-300 focus:outline-none"></button>
+                    <button id="next-testimonial" class="w-3 h-3 rounded-full bg-gray-300 focus:outline-none"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 gold-text">Alarjwan</h3>
+                    <p class="text-gray-400 mb-6">Bringing authentic Middle Eastern flavors to your table since 2005.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="social-icon text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="social-icon text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="twitter"></i>
+                        </a>
+                        <a href="#" class="social-icon text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-gold transition duration-300">Home</a></li>
+                        <li><a href="#menu" class="text-gray-400 hover:text-gold transition duration-300">Our Menu</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-gold transition duration-300">About Us</a></li>
+                        <li><a href="#reservations" class="text-gray-400 hover:text-gold transition duration-300">Reservations</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-gold transition duration-300">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Contact Info</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i data-feather="map-pin" class="mr-3 mt-1 text-gold"></i>
+                            <span class="text-gray-400">123 Culinary Street, Food District, Dubai, UAE</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="phone" class="mr-3 text-gold"></i>
+                            <span class="text-gray-400">+971 4 123 4567</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="mail" class="mr-3 text-gold"></i>
+                            <span class="text-gray-400">info@alarjwan.ae</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i data-feather="clock" class="mr-3 text-gold"></i>
+                            <span class="text-gray-400">Sun-Thu: 11am-11pm, Fri-Sat: 12pm-12am</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to get special offers and updates</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 w-full rounded-l-lg focus:outline-none text-gray-800">
+                        <button class="gold-bg px-4 py-2 rounded-r-lg hover:bg-amber-700 transition duration-300">
+                            <i data-feather="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500">&copy; 2023 Alarjwan Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+        
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Testimonial carousel
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-slide');
+        const totalTestimonials = testimonials.length;
+        
+        function showTestimonial(index) {
+            testimonials.forEach((testimonial, i) => {
+                if (i === index) {
+                    testimonial.style.opacity = '1';
+                    testimonial.style.zIndex = '10';
+                } else {
+                    testimonial.style.opacity = '0';
+                    testimonial.style.zIndex = '1';
+                }
+            });
+        }
+        
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            showTestimonial(currentTestimonial);
+        }
+        
+        function prevTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + totalTestimonials) % totalTestimonials;
+            showTestimonial(currentTestimonial);
+        }
+        
+        // Initialize testimonials
+        showTestimonial(currentTestimonial);
+        
+        // Auto rotate testimonials
+        setInterval(nextTestimonial, 5000);
+        
+        // Manual controls
+        document.getElementById('next-testimonial').addEventListener('click', nextTestimonial);
+        document.getElementById('prev-testimonial').addEventListener('click', prevTestimonial);
+        
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.pageYOffset;
+            const heroSection = document.querySelector('.hero-bg');
+            heroSection.style.backgroundPosition = `center ${scrollPosition * 0.5}px`;
+        });
+    </script>
+</body>
+</html>
